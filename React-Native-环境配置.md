@@ -12,3 +12,4 @@
 * 2 运行当前nodejs,npm start
 * 3 运行iOS react-native run-ios,运行Android react-native run-android
 
+>windows 环境安装参考http://blog.csdn.net/u011068702/article/details/49448043
