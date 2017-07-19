@@ -7,6 +7,84 @@
 * 5 安装react和yarn：npm install -g yarn react-native-cli
 * 6 安装开发工具atom，https://atom.io/  然后命令 apm install nuclide
 
+## 初始化react项目
+* 1 react-native init 项目名称
+
+## 现有项目配置react native
+* 1 Android和iOS合并到一个根目录，创建一个文件夹如ReactDemo,在此文件夹创建android和ios 文件夹
+* 2 分别把android和ios项目根目录复制到两个目录
+* 3 在ReactDemo下创建package.json文件，不知道填啥，可以react-native init 一个项目把package.json复制过来，package.json内容如下:
+```
+{
+	"name": "reactLewinDemo",
+	"version": "0.0.1",
+	"private": true,
+	"scripts": {
+		"start": "node node_modules/react-native/local-cli/cli.js start",
+		"test": "jest"
+	},
+	"dependencies": {
+		"react": "16.0.0-alpha.12",
+		"react-native": "0.46.4"
+	},
+	"devDependencies": {
+		"babel-jest": "20.0.3",
+		"babel-preset-react-native": "2.1.0",
+		"jest": "20.0.4",
+		"react-test-renderer": "16.0.0-alpha.12"
+	},
+	"jest": {
+		"preset": "react-native"
+	}
+}
+```
+* 4 iOS项目引入react native,两种方式
+  >1 pod 
+```
+inhibit_all_warnings!
+platform :ios, '8.0'
+
+target 'Atongmu' do
+    pod 'Yoga', :path => './../node_modules/react-native/ReactCommon/yoga/Yoga.podspec'
+    pod 'React', :path => './../node_modules/react-native', :subspecs => [#pod的路径
+    'Core',
+    'RCTText',
+    'RCTNetwork',
+    'RCTActionSheet',
+    'RCTGeolocation',
+    'RCTImage',
+    'RCTLinkingIOS',
+    'RCTSettings',
+    'RCTVibration',
+    'RCTAnimation',
+    'RCTWebSocket',
+    ]
+end
+
+target 'AtongmuTests' do
+end
+```
+   >2 Librarys, 在根目录下执行react-native link RCTWebSocket 命令,
+
+推荐使用pod引用
+* 5 Android引用react-native
+  >项目的budil.gradle，url "$rootDir/../node_modules/react-native/android"
+```
+allprojects {
+    repositories {
+        mavenLocal()
+        jcenter()
+        maven {
+            // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
+            url "$rootDir/../node_modules/react-native/android"
+        }
+    }
+}
+```
+ >项目app的build.gradle
+ 添加：apply from: "../../node_modules/react-native/react.gradle"
+ dependencies添加：compile "com.facebook.react:react-native:+"  // From node_modules
+
 ## 运行App
 * 1 命令行进入到项目根目录，运行npm install 安装react native相关包 node_modules.
 * 2 运行当前nodejs,npm start
