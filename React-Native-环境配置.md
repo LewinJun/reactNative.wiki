@@ -91,4 +91,5 @@ allprojects {
 * 3 运行iOS react-native run-ios,运行Android react-native run-android
 
 >windows 环境安装参考http://blog.csdn.net/u011068702/article/details/49448043
+
 >react官网 http://facebook.github.io/react-native/docs/getting-started.html
