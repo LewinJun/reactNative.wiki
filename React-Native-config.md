@@ -1,6 +1,7 @@
 ## 如果没安装react则需要先安装
 >如果没有xcode先安装xcode以及java jdk,java jdk 下载路径：http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
-* 1 安装brew：ruby -e “$(curl –insecure -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)”
+* 1 安装brew：ruby -e "$(curl –insecure -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)",
+如遇到安装html等问题，尝试在ruby前面加/usr/bin/ 
 * 2 安装node：brew install node
 * 3 安装Watchman：brew install watchman (Watchman是由Facebook提供的监视文件系统变更的工具。安装此工具可以提高开发时的性能,packager可以快速捕捉文件的变化从而实现实时刷新）,验证是否成功 watchman -v
 * 4 安装flow：brew install flow (Flow是一个静态的JS类型检查工具。译注：你在很多示例中看到的奇奇怪怪的冒号问号，以及方法参数中像类型一样的写法，都是属于这个flow工具的语法。这一语法并不属于ES标准，只是Facebook自家的代码规范。所以新手可以直接跳过（即不需要安装这一工具，也不建议去费力学习flow相关语法)
