@@ -130,3 +130,4 @@ AppRegistry.registerComponent('reactLewinDemo', () => reactLewinDemo);
 
 
 ### Android运行react界面
+待完善
