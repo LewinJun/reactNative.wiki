@@ -86,6 +86,12 @@ allprojects {
  添加：apply from: "../../node_modules/react-native/react.gradle"
  dependencies添加：compile "com.facebook.react:react-native:+"  // From node_modules
 
+### AndroidManifest.xml 添加react设置activity
+```
+<activity android:name="com.facebook.react.devsupport.DevSettingsActivity"/>
+```
+
+
 ## 运行App
 * 1 命令行进入到项目根目录，运行npm install 安装react native相关包 node_modules.
 * 2 运行当前nodejs,npm start
