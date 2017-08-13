@@ -1,0 +1,1 @@
+android格式都有问题，官方Demo android上都有问题，还是别用了吧，建议用 [https://reactnavigation.org/](https://reactnavigation.org/)
